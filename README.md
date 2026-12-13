@@ -10,8 +10,8 @@
 
 界面文字本身是英文，所以汉化没有改动几百处调用点，而是在绘制入口做一次查表：
 
-- 新增 `src/i18n.cpp` / `src/i18n.h`，内置一张英文原文 → 中文的词条表；
-- 下屏文本绘制（`src/ui_draw.cpp`）与上屏卡片、预览面板（`src/cardcanvas.h`、`src/previewpane.cpp`）在绘制前查表，命中即画中文；
+- 新增 `source/src/i18n.cpp` / `source/src/i18n.h`，内置一张英文原文 → 中文的词条表；
+- 下屏文本绘制（`source/src/ui_draw.cpp`）与上屏卡片、预览面板（`source/src/cardcanvas.h`、`source/src/previewpane.cpp`）在绘制前查表，命中即画中文；
 - 词条表里没有的字符串原样输出，因此不认识的文案不会变空，也不会错位；
 - 播放器的解码、格式支持、SMB 网络同步等功能逻辑完全没有改动，只做界面文本本地化。
 
@@ -59,6 +59,20 @@ BananaOS 默认系统语言为 `zh-cn`，正常开机即为中文，无需额外
 
 ## 从源码重建
 
+两条路都可以，先看你要哪种：
+
+**一是直接用本仓库的 `source/`。** 它就是上游 v0.9.12 加上汉化补丁后的完整源码，已可直接构建：
+
+```sh
+cd source
+cmake -S . -B build
+cmake --build build -j
+```
+
+交叉编译到 aarch64（掌机）所需的工具链与 sysroot 见 `source/DEVELOPMENT.md`，本仓库不包含。
+
+**二是对上游原版打补丁。** 想要干净的上游分支历史时用这个：
+
 ```sh
 git clone https://github.com/tonywei92/banana-player.git
 cd banana-player
@@ -66,7 +80,7 @@ git checkout 8b1f15d          # v0.9.12
 git apply /path/to/patches/banana-player-v0.9.12-zh.patch
 ```
 
-随后按上游项目的构建流程做 aarch64 交叉编译（工具链与 sysroot 由上游说明，本仓库不包含），产物替换设备上的 `bin/banana-player` 即可。
+两种方式编出来的产物都替换设备上的 `bin/banana-player` 即可。
 
 补丁共改动 8 个文件：
 
@@ -82,10 +96,15 @@ git apply /path/to/patches/banana-player-v0.9.12-zh.patch
 ```
 .
 ├── patches/banana-player-v0.9.12-zh.patch     # 完整汉化补丁，可对上游 v0.9.12 应用
-├── src/i18n.cpp                               # 词条表（576 条）
-├── src/i18n.h                                 # 汉化接口声明
+├── source/                                     # 完整源码：上游 v0.9.12 + 汉化，可直接构建
+│   ├── CMakeLists.txt
+│   ├── src/i18n.cpp                            # 词条表（576 条）
+│   ├── src/i18n.h                              # 汉化接口声明
+│   └── ...                                     # 上游其余源码与资源
 └── prebuilt/banana-player-aarch64-zh           # 已编译好的 aarch64 中文版
 ```
+
+`source/` 里的上游开发文档（`docs/`）已剔除，需要时从上游仓库取。
 
 ## 已知说明
 
@@ -97,4 +116,4 @@ git apply /path/to/patches/banana-player-v0.9.12-zh.patch
 
 上游 Banana Player 采用 MIT 许可，版权归 [tonywei92](https://github.com/tonywei92) 所有，见 [LICENSE](LICENSE)。本仓库的汉化代码与补丁同样以 MIT 许可发布；预编译二进制是上游作品的衍生作品，同样受 MIT 条款约束。
 
-上游打包的字体（Pixelify Sans、Inter、Fusion Pixel Font）各自遵循 SIL Open Font License 1.1，本仓库不分发这些字体文件。
+上游打包的字体（Pixelify Sans、Inter、Fusion Pixel Font 等）各自遵循 SIL Open Font License 1.1，它们随 `source/assets/fonts/` 一同分发，授权原文在同目录的 `licenses/` 下，保留原样即可。
