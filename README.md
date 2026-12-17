@@ -1,6 +1,6 @@
 # Banana Player 简体中文汉化
 
-[Banana Player](https://github.com/tonywei92/banana-player) 是 BananaOS 掌机的双屏媒体播放器。本仓库提供它的**简体中文界面汉化**：可直接投入使用的 aarch64 预编译二进制，以及可对上游源码重建的完整补丁。
+[Banana Player](https://github.com/tonywei92/banana-player) 是 BananaOS 掌机的双屏媒体播放器。本仓库提供它的**简体中文界面汉化**：可直接投入使用的 aarch64 预编译二进制，以及可对上游源码重建的完整补丁。适配BananaOS 0.7.0 和 0.8.0
 
 - 汉化基于上游 **v0.9.12**（commit `8b1f15d`）
 - 目标设备：Anbernic RG DS Plus（BananaOS，aarch64 双屏）
