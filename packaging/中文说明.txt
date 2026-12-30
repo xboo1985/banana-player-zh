@@ -1,0 +1,41 @@
+Banana Player 简体中文版（汉化 0.1.0 / 基于上游 0.9.12）
+================================================================
+
+整机可用包：解压到 /data/store/apps，跑一次 install.sh，菜单里就有带图标的
+「Banana Player」，点开即中文界面。不联网、不用装依赖、不用打补丁。
+
+一、安装（掌机终端 / SSH）
+-------------------------
+    cd /data/store/apps
+    unzip -o /path/to/BananaPlayer-0.9.12-zh-aarch64.zip
+    sh /data/store/apps/bananaplayer/install.sh
+
+    没有 unzip 时：
+    python3 -m zipfile -e /path/to/BananaPlayer-0.9.12-zh-aarch64.zip /data/store/apps
+    sh /data/store/apps/bananaplayer/install.sh
+
+install.sh 做四件事：
+  1. 给 launch.sh、bin/banana-player 补可执行位；
+  2. 把 assets/icon.png 装到 /data/store/tiles/images/bananaplayer-icon.png；
+  3. 写磁贴脚本 /data/store/tiles/bananaplayer.sh；
+  4. 在 /data/store/tiles/gamelist.xml 里给 ./bananaplayer.sh 条目补上
+     名称、图标、简介（改动前自动备份 gamelist.xml.bak-zh-时间戳）。
+
+二、回滚英文原版
+----------------
+    D=/data/store/apps/bananaplayer
+    cp -f "$D/bin/banana-player.orig-0.9.12" "$D/bin/banana-player"
+    chmod +x "$D/bin/banana-player"
+
+三、说明
+--------
+* 中文版二进制：bin/banana-player，MD5 0c73e4d1dbc9ac042b5da4a16fc4f5b7。
+* VERSION 仍写 0.9.12：这样商店不会把它当成「有新版本」而重下官方包覆盖汉化。
+  但在播放器里执行「更新」或在商店点重新安装，汉化会被官方版覆盖，
+  重新解压本包 + install.sh 即可恢复。
+* 语言跟随系统（BananaOS 中文即中文）；也可强制：BP_LANG=zh / BP_LANG=en。
+* 词条表 576 条，未收录的字符串原样显示英文，属正常现象。
+* 图标与素材：share/banana-player/*.png 是随应用的原始素材，
+  assets/icon.png 是给商店磁贴用的 512x512 图标（内容同 bananaplayer-tile.png）。
+* 上游与许可见 LICENSE、README.md；汉化补丁在
+  https://github.com/xboo1985/banana-player-zh
